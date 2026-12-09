@@ -1125,25 +1125,14 @@ const [filterOptionsLoading, setFilterOptionsLoading] =
                 Select Team Member
               </option>
 
-              {teamUsers
-                .filter((user: any) =>
-                  [
-                                        "sales_executive",
-                    "telecaller",
-                  ].includes(
-                    String(user.role)
-                      .trim()
-                      .toLowerCase()
-                  )
-                )
-                .map((user: any) => (
-                  <option
-                    key={user._id}
-                    value={user._id}
-                  >
-                    {user.fullName}
-                  </option>
-                ))}
+            {teamUsers.map((user: any) => (
+  <option
+    key={user._id}
+    value={user._id}
+  >
+    {user.fullName}
+  </option>
+))}
             </select>
 
             <div className="flex justify-end gap-4">
